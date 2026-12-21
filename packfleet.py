@@ -39,22 +39,27 @@ class Cluster:
             return room & ((self.gpu > 1 - EPS).sum(axis=1) >= task.gpu)
         return room & (self.gpu.max(axis=1) >= task.gpu - EPS)
 
-    def after(self, task: Task, machines: np.ndarray) -> np.ndarray:
-        """The free GPU shares of these machines if each of them took the task. Shares go to the
-        fullest GPU that still has room, so that whole GPUs stay whole."""
+    def after(self, task: Task, machines: np.ndarray, which: np.ndarray | None = None) -> np.ndarray:  # fmt: skip
+        """The free GPU shares of these machines if each of them took the task. A share goes to the
+        GPU named in `which`, or else to the fullest one that has room, so that whole GPUs stay
+        whole."""
         gpu = self.gpu[machines].copy()
         if task.gpu >= 1:
             whole = gpu > 1 - EPS
             gpu[whole & (np.cumsum(whole, axis=1) <= task.gpu)] = 0
         elif task.gpu > 0:
-            tight = np.where(gpu >= task.gpu - EPS, gpu, np.inf).argmin(axis=1)
-            gpu[np.arange(len(gpu)), tight] -= task.gpu
+            if which is None:
+                which = np.where(gpu >= task.gpu - EPS, gpu, np.inf).argmin(axis=1)
+            gpu[np.arange(len(gpu)), which] -= task.gpu
         return np.maximum(gpu, 0)
 
-    def place(self, task: Task, machine: int) -> None:
+    def place(self, task: Task, machine: int, which: int | None = None) -> None:
         if not self.fits(task)[machine]:
             raise ValueError(f"machine {machine} has no room for {task}")
-        self.gpu[machine] = self.after(task, np.array([machine]))[0]
+        if which is not None and self.gpu[machine, which] < task.gpu - EPS:
+            raise ValueError(f"GPU {which} of machine {machine} has no room for {task}")
+        chosen = None if which is None else np.array([which])
+        self.gpu[machine] = self.after(task, np.array([machine]), chosen)[0]
         self.free[machine] -= (task.cpu, task.memory)
 
 
@@ -111,11 +116,28 @@ class FragmentationAware:
         return lost
 
     def __call__(self, cluster: Cluster, task: Task, machines: np.ndarray) -> np.ndarray:
-        free = cluster.free[machines]
-        before = self.fragmentation(free, cluster.gpu[machines])
-        after = self.fragmentation(free - (task.cpu, task.memory), cluster.after(task, machines))
+        before = self.fragmentation(cluster.free[machines], cluster.gpu[machines])
+        after = self._after(cluster, task, machines).min(axis=1)
         # Rounding, so that equal machines tie and the fullest one wins.
         return np.round(after - before, 6) + 1e-7 * best_fit(cluster, task, machines)
+
+    def _after(self, cluster: Cluster, task: Task, machines: np.ndarray) -> np.ndarray:
+        """Fragmentation after placing the task: one row per machine, one column per choice."""
+        free = cluster.free[machines] - (task.cpu, task.memory)
+        if not 0 < task.gpu < 1:
+            return self.fragmentation(free, cluster.after(task, machines))[:, None]
+        columns = []
+        for which in range(cluster.gpu.shape[1]):
+            room = cluster.gpu[machines, which] >= task.gpu - EPS
+            gpu = cluster.after(task, machines, np.full(len(machines), which))
+            columns.append(np.where(room, self.fragmentation(free, gpu), np.inf))
+        return np.stack(columns, axis=1)
+
+    def gpu_for(self, cluster: Cluster, task: Task, machine: int) -> int | None:
+        """The paper's authors also pick the GPU inside the machine by fragmentation."""
+        if not 0 < task.gpu < 1:
+            return None
+        return int(self._after(cluster, task, np.array([machine]))[0].round(6).argmin())
 
 
 @dataclass
@@ -123,6 +145,7 @@ class Result:
     asked: float = 0  # GPUs of all tasks so far
     placed: float = 0
     turned_away: int = 0
+    turned_away_whole: int = 0  # of these, tasks that wanted every GPU of a machine
 
 
 def fill(cluster: Cluster, tasks: list[Task], policy: Policy) -> list[Result]:
@@ -130,11 +153,14 @@ def fill(cluster: Cluster, tasks: list[Task], policy: Policy) -> list[Result]:
     history, now = [], Result()
     for task in tasks:
         machines = np.flatnonzero(cluster.fits(task))
-        now = Result(now.asked + task.gpu, now.placed, now.turned_away)
+        now = Result(now.asked + task.gpu, now.placed, now.turned_away, now.turned_away_whole)
         if len(machines):
-            cluster.place(task, int(machines[policy(cluster, task, machines).argmin()]))
+            machine = int(machines[policy(cluster, task, machines).argmin()])
+            choose = getattr(policy, "gpu_for", None)
+            cluster.place(task, machine, choose(cluster, task, machine) if choose else None)
             now.placed += task.gpu
         else:
             now.turned_away += 1
+            now.turned_away_whole += task.gpu == cluster.gpu.shape[1]
         history.append(now)
     return history

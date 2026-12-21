@@ -27,7 +27,7 @@ This is an independent project. It is not affiliated with Alibaba.
 | first fit | the first machine with room |
 | best fit | the fullest machine with room |
 | alignment | the machine whose free resources look most like the job |
-| fragmentation | the machine where unusable GPU grows the least, as in the paper |
+| fragmentation | the machine, and the GPU in it, where unusable GPU grows the least, as in the paper |
 
 ## Results
 
@@ -35,14 +35,16 @@ From `results.json`, written by `python benchmark.py`. 100 machines, mean of 8 r
 
 | Machines | Jobs | spread | first fit | best fit | alignment | fragmentation |
 |---|---|---|---|---|---|---|
-| equal | usual | 88.7% | **97.9%** | **97.9%** | 89.3% | 95.0% |
-| equal | many small shares | 89.0% | **94.0%** | **94.0%** | 90.7% | 92.5% |
+| equal | usual | 88.7% | **97.9%** | **97.9%** | 89.3% | 94.9% |
+| equal | many small shares | 89.0% | **94.0%** | **94.0%** | 90.7% | 92.6% |
 | equal | uneven CPU | 79.2% | 76.4% | 76.3% | **80.7%** | 76.8% |
 | mixed | usual | 78.6% | 80.4% | 80.1% | **83.5%** | 79.9% |
 | mixed | many small shares | 76.5% | 77.6% | 77.1% | **82.1%** | 77.2% |
 | mixed | uneven CPU | 80.2% | 80.7% | 78.6% | **89.3%** | 80.4% |
 
-The rule from the paper never came first here. In a closer look at four runs with equal machines, it refused 13 of the jobs that need 8 GPUs, and first fit refused 2. These jobs are rare, so the rule gives little weight to keeping whole machines free for them.
+The rule from the paper never came first here. With equal machines and the usual jobs, it refused 2.9 jobs per run that need all 8 GPUs of a machine, and first fit refused 0.4. These jobs are rare, so the rule gives little weight to keeping whole machines free for them.
+
+I was surprised by this, so I compared my code with the [authors' simulator](https://github.com/hkust-adsl/kubernetes-scheduler-simulator). The measure is the same. They also use it to choose the GPU inside a machine, which I had missed and then added. It changed the numbers by 0.1 points at most.
 
 This does not contradict the paper. The authors used real jobs and machines from Alibaba, and I used jobs that I made up. It does show that the best rule depends on the jobs, so it is worth testing with your own.
 

@@ -68,6 +68,21 @@ def test_it_does_not_break_a_whole_gpu_for_a_small_task():
     assert cluster.gpu.ravel() == pytest.approx([1, 0])
 
 
+def test_the_gpu_inside_a_machine_is_chosen_by_fragmentation_too():
+    """Two GPUs with 0.6 and 0.9 free, and typical tasks of 0.6. A task of 0.3 on the tight one
+    would leave 0.3 that nobody can use. On the other it leaves 0.6."""
+    policy = FragmentationAware([(Task(1, 1, 0.6), 1)])
+    cluster = Cluster(1, gpus=2)
+    cluster.gpu[0] = [0.6, 0.9]
+    fill(cluster, [Task(1, 1, 0.3)], policy)
+    assert cluster.gpu[0] == pytest.approx([0.6, 0.6])
+    cluster.gpu[0] = [0.6, 0.9]
+    fill(cluster, [Task(1, 1, 0.3)], best_fit)
+    assert cluster.gpu[0] == pytest.approx([0.3, 0.9])
+    with pytest.raises(ValueError, match="GPU 0"):
+        cluster.place(Task(1, 1, 0.5), 0, which=0)
+
+
 def test_tasks_that_make_no_sense():
     for bad in [(1, 1, 1.5), (-1, 1, 0)]:
         with pytest.raises(ValueError):

@@ -5,7 +5,7 @@
     "policy": "spread",
     "at_first_refusal": 0.3129,
     "asked_100%": 0.8869,
-    "asked_110%": 0.9031
+    "refused_8_gpu_jobs": 5.375
   },
   {
     "machines": "equal",
@@ -13,7 +13,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.9775,
     "asked_100%": 0.9793,
-    "asked_110%": 0.9796
+    "refused_8_gpu_jobs": 0.375
   },
   {
     "machines": "equal",
@@ -21,7 +21,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.9771,
     "asked_100%": 0.9789,
-    "asked_110%": 0.979
+    "refused_8_gpu_jobs": 0.375
   },
   {
     "machines": "equal",
@@ -29,15 +29,15 @@
     "policy": "alignment",
     "at_first_refusal": 0.2566,
     "asked_100%": 0.8925,
-    "asked_110%": 0.9324
+    "refused_8_gpu_jobs": 5.75
   },
   {
     "machines": "equal",
     "workload": "usual",
     "policy": "fragmentation",
     "at_first_refusal": 0.6817,
-    "asked_100%": 0.9495,
-    "asked_110%": 0.9527
+    "asked_100%": 0.9491,
+    "refused_8_gpu_jobs": 2.875
   },
   {
     "machines": "equal",
@@ -45,7 +45,7 @@
     "policy": "spread",
     "at_first_refusal": 0.3524,
     "asked_100%": 0.8896,
-    "asked_110%": 0.8961
+    "refused_8_gpu_jobs": 3.25
   },
   {
     "machines": "equal",
@@ -53,7 +53,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.939,
     "asked_100%": 0.9396,
-    "asked_110%": 0.9396
+    "refused_8_gpu_jobs": 0.125
   },
   {
     "machines": "equal",
@@ -61,7 +61,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.939,
     "asked_100%": 0.9395,
-    "asked_110%": 0.9395
+    "refused_8_gpu_jobs": 0.125
   },
   {
     "machines": "equal",
@@ -69,15 +69,15 @@
     "policy": "alignment",
     "at_first_refusal": 0.3305,
     "asked_100%": 0.9065,
-    "asked_110%": 0.913
+    "refused_8_gpu_jobs": 3.375
   },
   {
     "machines": "equal",
     "workload": "many small shares",
     "policy": "fragmentation",
     "at_first_refusal": 0.7338,
-    "asked_100%": 0.9253,
-    "asked_110%": 0.9254
+    "asked_100%": 0.9257,
+    "refused_8_gpu_jobs": 1.75
   },
   {
     "machines": "equal",
@@ -85,7 +85,7 @@
     "policy": "spread",
     "at_first_refusal": 0.3181,
     "asked_100%": 0.7915,
-    "asked_110%": 0.7959
+    "refused_8_gpu_jobs": 5.625
   },
   {
     "machines": "equal",
@@ -93,7 +93,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.763,
     "asked_100%": 0.7635,
-    "asked_110%": 0.7635
+    "refused_8_gpu_jobs": 1.875
   },
   {
     "machines": "equal",
@@ -101,7 +101,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.7618,
     "asked_100%": 0.7632,
-    "asked_110%": 0.7632
+    "refused_8_gpu_jobs": 1.875
   },
   {
     "machines": "equal",
@@ -109,7 +109,7 @@
     "policy": "alignment",
     "at_first_refusal": 0.2582,
     "asked_100%": 0.8066,
-    "asked_110%": 0.8345
+    "refused_8_gpu_jobs": 6.0
   },
   {
     "machines": "equal",
@@ -117,7 +117,7 @@
     "policy": "fragmentation",
     "at_first_refusal": 0.6548,
     "asked_100%": 0.7681,
-    "asked_110%": 0.7681
+    "refused_8_gpu_jobs": 3.0
   },
   {
     "machines": "mixed",
@@ -125,7 +125,7 @@
     "policy": "spread",
     "at_first_refusal": 0.3658,
     "asked_100%": 0.7861,
-    "asked_110%": 0.788
+    "refused_8_gpu_jobs": 2.875
   },
   {
     "machines": "mixed",
@@ -133,7 +133,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.8,
     "asked_100%": 0.8041,
-    "asked_110%": 0.8041
+    "refused_8_gpu_jobs": 0.625
   },
   {
     "machines": "mixed",
@@ -141,7 +141,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.7978,
     "asked_100%": 0.8011,
-    "asked_110%": 0.8011
+    "refused_8_gpu_jobs": 0.625
   },
   {
     "machines": "mixed",
@@ -149,15 +149,15 @@
     "policy": "alignment",
     "at_first_refusal": 0.3658,
     "asked_100%": 0.8352,
-    "asked_110%": 0.8394
+    "refused_8_gpu_jobs": 2.875
   },
   {
     "machines": "mixed",
     "workload": "usual",
     "policy": "fragmentation",
     "at_first_refusal": 0.5857,
-    "asked_100%": 0.7989,
-    "asked_110%": 0.7991
+    "asked_100%": 0.7991,
+    "refused_8_gpu_jobs": 2.25
   },
   {
     "machines": "mixed",
@@ -165,7 +165,7 @@
     "policy": "spread",
     "at_first_refusal": 0.4148,
     "asked_100%": 0.7654,
-    "asked_110%": 0.7657
+    "refused_8_gpu_jobs": 1.625
   },
   {
     "machines": "mixed",
@@ -173,7 +173,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.7594,
     "asked_100%": 0.7758,
-    "asked_110%": 0.7758
+    "refused_8_gpu_jobs": 0.375
   },
   {
     "machines": "mixed",
@@ -181,7 +181,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.7688,
     "asked_100%": 0.7706,
-    "asked_110%": 0.7706
+    "refused_8_gpu_jobs": 0.25
   },
   {
     "machines": "mixed",
@@ -189,15 +189,15 @@
     "policy": "alignment",
     "at_first_refusal": 0.4148,
     "asked_100%": 0.8205,
-    "asked_110%": 0.8258
+    "refused_8_gpu_jobs": 1.625
   },
   {
     "machines": "mixed",
     "workload": "many small shares",
     "policy": "fragmentation",
-    "at_first_refusal": 0.6042,
-    "asked_100%": 0.7716,
-    "asked_110%": 0.7716
+    "at_first_refusal": 0.6038,
+    "asked_100%": 0.7719,
+    "refused_8_gpu_jobs": 1.25
   },
   {
     "machines": "mixed",
@@ -205,7 +205,7 @@
     "policy": "spread",
     "at_first_refusal": 0.5558,
     "asked_100%": 0.8016,
-    "asked_110%": 0.8033
+    "refused_8_gpu_jobs": 2.375
   },
   {
     "machines": "mixed",
@@ -213,7 +213,7 @@
     "policy": "first fit",
     "at_first_refusal": 0.7989,
     "asked_100%": 0.8068,
-    "asked_110%": 0.8068
+    "refused_8_gpu_jobs": 0.75
   },
   {
     "machines": "mixed",
@@ -221,7 +221,7 @@
     "policy": "best fit",
     "at_first_refusal": 0.7822,
     "asked_100%": 0.7856,
-    "asked_110%": 0.7856
+    "refused_8_gpu_jobs": 0.875
   },
   {
     "machines": "mixed",
@@ -229,7 +229,7 @@
     "policy": "alignment",
     "at_first_refusal": 0.3715,
     "asked_100%": 0.893,
-    "asked_110%": 0.9352
+    "refused_8_gpu_jobs": 3.125
   },
   {
     "machines": "mixed",
@@ -237,6 +237,6 @@
     "policy": "fragmentation",
     "at_first_refusal": 0.6581,
     "asked_100%": 0.8036,
-    "asked_110%": 0.8036
+    "refused_8_gpu_jobs": 1.875
   }
 ]

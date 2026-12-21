@@ -41,7 +41,7 @@ def run(case):
     history = fill(cluster, arrivals(1.1 * gpus, seed, kinds), policy)
     first = next((h for h in history if h.turned_away), history[-1])
     full = next(h for h in history if h.asked >= gpus)  # everything would fit, in a perfect world
-    return float(first.placed / gpus), float(full.placed / gpus), float(history[-1].placed / gpus)
+    return float(first.placed / gpus), float(full.placed / gpus), full.turned_away_whole
 
 
 if __name__ == "__main__":
@@ -49,8 +49,8 @@ if __name__ == "__main__":
     with ProcessPoolExecutor() as pool:
         for machines, workload, name in product(("equal", "mixed"), WORKLOADS, POLICIES):
             runs = list(pool.map(run, [(name, workload, machines, seed) for seed in range(SEEDS)]))
-            first, full, end = (round(mean(column), 4) for column in zip(*runs))
-            results.append({"machines": machines, "workload": workload, "policy": name, "at_first_refusal": first, "asked_100%": full, "asked_110%": end})  # fmt: skip
+            first, full, whole = (round(float(mean(column)), 4) for column in zip(*runs))
+            results.append({"machines": machines, "workload": workload, "policy": name, "at_first_refusal": first, "asked_100%": full, "refused_8_gpu_jobs": whole})  # fmt: skip
             print(results[-1])
     with open("results.json", "w") as file:
         json.dump(results, file, indent=2)
