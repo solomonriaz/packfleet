@@ -1,0 +1,242 @@
+[
+  {
+    "machines": "equal",
+    "workload": "usual",
+    "policy": "spread",
+    "at_first_refusal": 0.3129,
+    "asked_100%": 0.8869,
+    "asked_110%": 0.9031
+  },
+  {
+    "machines": "equal",
+    "workload": "usual",
+    "policy": "first fit",
+    "at_first_refusal": 0.9775,
+    "asked_100%": 0.9793,
+    "asked_110%": 0.9796
+  },
+  {
+    "machines": "equal",
+    "workload": "usual",
+    "policy": "best fit",
+    "at_first_refusal": 0.9771,
+    "asked_100%": 0.9789,
+    "asked_110%": 0.979
+  },
+  {
+    "machines": "equal",
+    "workload": "usual",
+    "policy": "alignment",
+    "at_first_refusal": 0.2566,
+    "asked_100%": 0.8925,
+    "asked_110%": 0.9324
+  },
+  {
+    "machines": "equal",
+    "workload": "usual",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.6817,
+    "asked_100%": 0.9495,
+    "asked_110%": 0.9527
+  },
+  {
+    "machines": "equal",
+    "workload": "many small shares",
+    "policy": "spread",
+    "at_first_refusal": 0.3524,
+    "asked_100%": 0.8896,
+    "asked_110%": 0.8961
+  },
+  {
+    "machines": "equal",
+    "workload": "many small shares",
+    "policy": "first fit",
+    "at_first_refusal": 0.939,
+    "asked_100%": 0.9396,
+    "asked_110%": 0.9396
+  },
+  {
+    "machines": "equal",
+    "workload": "many small shares",
+    "policy": "best fit",
+    "at_first_refusal": 0.939,
+    "asked_100%": 0.9395,
+    "asked_110%": 0.9395
+  },
+  {
+    "machines": "equal",
+    "workload": "many small shares",
+    "policy": "alignment",
+    "at_first_refusal": 0.3305,
+    "asked_100%": 0.9065,
+    "asked_110%": 0.913
+  },
+  {
+    "machines": "equal",
+    "workload": "many small shares",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.7338,
+    "asked_100%": 0.9253,
+    "asked_110%": 0.9254
+  },
+  {
+    "machines": "equal",
+    "workload": "uneven CPU",
+    "policy": "spread",
+    "at_first_refusal": 0.3181,
+    "asked_100%": 0.7915,
+    "asked_110%": 0.7959
+  },
+  {
+    "machines": "equal",
+    "workload": "uneven CPU",
+    "policy": "first fit",
+    "at_first_refusal": 0.763,
+    "asked_100%": 0.7635,
+    "asked_110%": 0.7635
+  },
+  {
+    "machines": "equal",
+    "workload": "uneven CPU",
+    "policy": "best fit",
+    "at_first_refusal": 0.7618,
+    "asked_100%": 0.7632,
+    "asked_110%": 0.7632
+  },
+  {
+    "machines": "equal",
+    "workload": "uneven CPU",
+    "policy": "alignment",
+    "at_first_refusal": 0.2582,
+    "asked_100%": 0.8066,
+    "asked_110%": 0.8345
+  },
+  {
+    "machines": "equal",
+    "workload": "uneven CPU",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.6548,
+    "asked_100%": 0.7681,
+    "asked_110%": 0.7681
+  },
+  {
+    "machines": "mixed",
+    "workload": "usual",
+    "policy": "spread",
+    "at_first_refusal": 0.3658,
+    "asked_100%": 0.7861,
+    "asked_110%": 0.788
+  },
+  {
+    "machines": "mixed",
+    "workload": "usual",
+    "policy": "first fit",
+    "at_first_refusal": 0.8,
+    "asked_100%": 0.8041,
+    "asked_110%": 0.8041
+  },
+  {
+    "machines": "mixed",
+    "workload": "usual",
+    "policy": "best fit",
+    "at_first_refusal": 0.7978,
+    "asked_100%": 0.8011,
+    "asked_110%": 0.8011
+  },
+  {
+    "machines": "mixed",
+    "workload": "usual",
+    "policy": "alignment",
+    "at_first_refusal": 0.3658,
+    "asked_100%": 0.8352,
+    "asked_110%": 0.8394
+  },
+  {
+    "machines": "mixed",
+    "workload": "usual",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.5857,
+    "asked_100%": 0.7989,
+    "asked_110%": 0.7991
+  },
+  {
+    "machines": "mixed",
+    "workload": "many small shares",
+    "policy": "spread",
+    "at_first_refusal": 0.4148,
+    "asked_100%": 0.7654,
+    "asked_110%": 0.7657
+  },
+  {
+    "machines": "mixed",
+    "workload": "many small shares",
+    "policy": "first fit",
+    "at_first_refusal": 0.7594,
+    "asked_100%": 0.7758,
+    "asked_110%": 0.7758
+  },
+  {
+    "machines": "mixed",
+    "workload": "many small shares",
+    "policy": "best fit",
+    "at_first_refusal": 0.7688,
+    "asked_100%": 0.7706,
+    "asked_110%": 0.7706
+  },
+  {
+    "machines": "mixed",
+    "workload": "many small shares",
+    "policy": "alignment",
+    "at_first_refusal": 0.4148,
+    "asked_100%": 0.8205,
+    "asked_110%": 0.8258
+  },
+  {
+    "machines": "mixed",
+    "workload": "many small shares",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.6042,
+    "asked_100%": 0.7716,
+    "asked_110%": 0.7716
+  },
+  {
+    "machines": "mixed",
+    "workload": "uneven CPU",
+    "policy": "spread",
+    "at_first_refusal": 0.5558,
+    "asked_100%": 0.8016,
+    "asked_110%": 0.8033
+  },
+  {
+    "machines": "mixed",
+    "workload": "uneven CPU",
+    "policy": "first fit",
+    "at_first_refusal": 0.7989,
+    "asked_100%": 0.8068,
+    "asked_110%": 0.8068
+  },
+  {
+    "machines": "mixed",
+    "workload": "uneven CPU",
+    "policy": "best fit",
+    "at_first_refusal": 0.7822,
+    "asked_100%": 0.7856,
+    "asked_110%": 0.7856
+  },
+  {
+    "machines": "mixed",
+    "workload": "uneven CPU",
+    "policy": "alignment",
+    "at_first_refusal": 0.3715,
+    "asked_100%": 0.893,
+    "asked_110%": 0.9352
+  },
+  {
+    "machines": "mixed",
+    "workload": "uneven CPU",
+    "policy": "fragmentation",
+    "at_first_refusal": 0.6581,
+    "asked_100%": 0.8036,
+    "asked_110%": 0.8036
+  }
+]
