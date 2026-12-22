@@ -13,6 +13,11 @@ history = fill(cluster, [Task(4, 16, 0.5), Task(8, 64, 1)], FragmentationAware(u
 print(history[-1].placed)  # 1.5
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="First fit wins on equal machines, alignment on mixed ones. spread 88.7% equal machines, 78.6% mixed machines; first fit 97.9% equal machines, 80.4% mixed machines; best fit 97.9% equal machines, 80.1% mixed machines; alignment 89.3% equal machines, 83.5% mixed machines; fragmentation 94.9% equal machines, 79.9% mixed machines">
+</picture>
+
 ## Inspired by Alibaba Cloud
 
 The paper [Beware of Fragmentation](https://www.usenix.org/conference/atc23/presentation/weng) (Weng et al., USENIX ATC 2023) comes from researchers at HKUST and Alibaba. It measures how much of a machine's free GPU a typical job could not use, and places each job where that number grows the least. I found that a very clear way to think about waste, so I built it and compared it with simpler rules.
